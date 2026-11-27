@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — CampusFind</title>
+  <meta name="description" content="Access your CampusFind account to report items and track claims.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <!-- Minimal Brand Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-campus bg-white border-bottom border-slate-200">
+    <div class="container">
+      <a class='navbar-brand d-flex align-items-center gap-2' href='/'>
+        <span class="brand-badge"><i class="bi bi-compass-fill fs-5"></i></span>
+        <div class="d-flex flex-column">
+          <span class="fw-bolder fs-5 text-dark lh-1 tracking-tight">Campus<span class="text-primary">Find</span></span>
+          <span class="text-muted fs-9 fw-semibold tracking-wider text-uppercase">Lost &amp; Found Network</span>
+        </div>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn-theme-toggle" id="theme-toggle-btn" title="Toggle theme" aria-label="Toggle theme">
+          <i class="bi bi-moon-stars-fill text-primary fs-6"></i>
+        </button>
+        <a class='btn btn-sm btn-outline-secondary rounded-pill px-3' href='/'>
+          <i class="bi bi-arrow-left me-1"></i> Back to Homepage
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login Card Container -->
+  <main class="container my-auto py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+        
+        <div class="card border border-slate-200 rounded-3 shadow-md bg-white p-4 p-md-5">
+          <div class="text-center mb-4">
+            <span class="brand-badge mb-2" style="width: 48px; height: 48px;">
+              <i class="bi bi-person-check fs-4"></i>
+            </span>
+            <h3 class="fw-bolder text-slate-900 mb-1">Welcome Back</h3>
+            <p class="text-muted fs-8">Sign in with your email ID to access your reported items and claims. Your session stays active until you sign out.</p>
+          </div>
+
+          <!-- Standard Login Form -->
+          <form id="campus-login-form" novalidate>
+            <div class="mb-3">
+              <label for="login-email" class="form-label fs-8 fw-semibold text-dark">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white text-muted"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="login-email" placeholder="you@example.com" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between">
+                <label for="login-password" class="form-label fs-8 fw-semibold text-dark">Password</label>
+                <a class='fs-8 text-primary text-decoration-none' href='/register'>New account?</a>
+              </div>
+              <div class="input-group">
+                <span class="input-group-text bg-white text-muted"><i class="bi bi-lock"></i></span>
+                <input type="password" class="form-control" id="login-password" placeholder="Enter your password" required>
+                <button class="btn btn-outline-secondary border-start-0" type="button" id="toggle-password-btn">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="remember-me" checked disabled>
+                <label class="form-check-label fs-8 text-muted" for="remember-me">Stay signed in until I log out</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-xs">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+            </button>
+          </form>
+
+          <div class="text-center mt-4 pt-3 border-top border-slate-100">
+            <p class="fs-8 text-muted mb-0">
+              Don't have an account yet? <a class='fw-semibold text-primary text-decoration-none' href='/register'>Create one with your email</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Security Transparency Banner -->
+        <div class="text-center mt-3 fs-9 text-muted">
+          <i class="bi bi-shield-lock me-1"></i> Your account &amp; records are saved locally under your email ID until you sign out.
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const loginForm = document.getElementById('campus-login-form');
+      const emailInput = document.getElementById('login-email');
+      const passInput = document.getElementById('login-password');
+      const togglePass = document.getElementById('toggle-password-btn');
+
+      // Toggle password visibility
+      if (togglePass && passInput) {
+        togglePass.addEventListener('click', () => {
+          const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+          passInput.setAttribute('type', type);
+          togglePass.innerHTML = type === 'password' ? '<i class="bi bi-eye"></i>' : '<i class="bi bi-eye-slash"></i>';
+        });
+      }
+
+      // Standard Form Submission
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = emailInput.value.trim();
+          const pass = passInput.value;
+
+          try {
+            const user = CampusAuth.login(email, pass);
+            CampusToast.show(`Welcome back, ${user.name}!`, 'success', 'Signed In');
+            redirectAfterAuth();
+          } catch (err) {
+            CampusToast.show(err.message, 'error', 'Sign In Failed');
+          }
+        });
+      }
+
+      function redirectAfterAuth() {
+        const params = new URLSearchParams(window.location.search);
+        const returnUrl = params.get('returnUrl') ? decodeURIComponent(params.get('returnUrl')) : 'dashboard.html';
+        setTimeout(() => {
+          window.location.href = returnUrl;
+        }, 600);
+      }
+    });
+  </script>
+</body>
+</html>
