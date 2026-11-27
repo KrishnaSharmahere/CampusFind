@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard — CampusFind</title>
+  <meta name="description" content="Personalized campus lost and found dashboard to manage your reports, monitor claims, and review ownership verifications.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-campus sticky-top">
+    <div class="container">
+      <a class='navbar-brand d-flex align-items-center gap-2' href='/'>
+        <span class="brand-badge">
+          <i class="bi bi-compass-fill fs-5"></i>
+        </span>
+        <div class="d-flex flex-column">
+          <span class="fw-bolder fs-5 text-dark lh-1 tracking-tight">Campus<span class="text-primary">Find</span></span>
+          <span class="text-muted fs-9 fw-semibold tracking-wider text-uppercase">Lost &amp; Found Network</span>
+        </div>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#campusNavbar" aria-controls="campusNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="campusNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item"><a class='nav-link' href='/'>Home</a></li>
+          <li class="nav-item"><a class='nav-link' href='/browse'>Browse Directory</a></li>
+          <li class="nav-item"><a class='nav-link text-danger fw-semibold' href='/report-lost'><i class="bi bi-search text-danger me-1"></i> Report Lost</a></li>
+          <li class="nav-item"><a class='nav-link text-success fw-semibold' href='/report-found'><i class="bi bi-plus-circle text-success me-1"></i> Report Found</a></li>
+          <li class="nav-item"><a class='nav-link active' href='/dashboard'>Dashboard</a></li>
+        </ul>
+
+        <!-- Right Controls: Theme Toggle & Dynamic Auth -->
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn-theme-toggle" id="theme-toggle-btn" title="Toggle theme" aria-label="Toggle theme">
+            <i class="bi bi-moon-stars-fill text-primary fs-6"></i>
+          </button>
+          <div class="d-flex align-items-center gap-2" id="navbar-auth-section"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- User Greeting Header -->
+  <div class="bg-white border-bottom border-slate-200 py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img id="dash-user-avatar" src="https://ui-avatars.com/api/?name=User&background=1F6E58&color=ffffff&bold=true" alt="Avatar" class="rounded-circle border border-3 border-primary-subtle shadow-xs" width="68" height="68" style="object-fit:cover;">
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h3 class="fw-bolder text-slate-900 mb-0" id="dash-user-name">My Account</h3>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-8" id="dash-user-role">Member</span>
+            </div>
+            <p class="text-muted fs-8 mb-0" id="dash-user-dept">Loading account details...</p>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a class='btn btn-sm btn-lost rounded-pill px-3 shadow-xs' href='/report-lost'>
+            <i class="bi bi-plus-circle me-1"></i> Report Lost Item
+          </a>
+          <a class='btn btn-sm btn-found rounded-pill px-3 shadow-xs' href='/report-found'>
+            <i class="bi bi-bullseye me-1"></i> Report Found Item
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Body -->
+  <main class="py-4">
+    <div class="container">
+
+      <!-- Metrics KPI Strip -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="dash-stat-card">
+            <div>
+              <div class="text-muted fs-8 fw-semibold text-uppercase">Total Reports</div>
+              <h3 class="fw-bolder text-dark mb-0" id="stat-total-reported">0</h3>
+            </div>
+            <div class="dash-icon-shape blue">
+              <i class="bi bi-collection"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="dash-stat-card">
+            <div>
+              <div class="text-muted fs-8 fw-semibold text-uppercase">Active Lost</div>
+              <h3 class="fw-bolder text-danger mb-0" id="stat-lost-count">0</h3>
+            </div>
+            <div class="dash-icon-shape orange">
+              <i class="bi bi-search"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="dash-stat-card">
+            <div>
+              <div class="text-muted fs-8 fw-semibold text-uppercase">Active Found</div>
+              <h3 class="fw-bolder text-success mb-0" id="stat-found-count">0</h3>
+            </div>
+            <div class="dash-icon-shape green">
+              <i class="bi bi-bullseye"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="dash-stat-card">
+            <div>
+              <div class="text-muted fs-8 fw-semibold text-uppercase">Reunited</div>
+              <h3 class="fw-bolder text-primary mb-0" id="stat-reunited-count">0</h3>
+            </div>
+            <div class="dash-icon-shape purple">
+              <i class="bi bi-patch-check-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <ul class="nav nav-pills nav-pills-campus mb-4 bg-white p-2 border border-slate-200 rounded-3 shadow-xs" id="dashboardTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-reports-btn" data-bs-toggle="pill" data-bs-target="#tab-reports" type="button" role="tab" aria-controls="tab-reports" aria-selected="true">
+            <i class="bi bi-folder2-open me-2"></i> My Reported Items
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-incoming-btn" data-bs-toggle="pill" data-bs-target="#tab-incoming" type="button" role="tab" aria-controls="tab-incoming" aria-selected="false">
+            <i class="bi bi-inbox me-2"></i> Review Incoming Claims
+            <span class="badge bg-warning text-dark ms-1" id="stat-pending-reviews">0</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-claims-btn" data-bs-toggle="pill" data-bs-target="#tab-claims" type="button" role="tab" aria-controls="tab-claims" aria-selected="false">
+            <i class="bi bi-shield-check me-2"></i> My Submitted Claims
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-settings-btn" data-bs-toggle="pill" data-bs-target="#tab-settings" type="button" role="tab" aria-controls="tab-settings" aria-selected="false">
+            <i class="bi bi-person-gear me-2"></i> Profile &amp; Demo Testing
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content Area -->
+      <div class="tab-content" id="dashboardTabsContent">
+        
+        <!-- Tab 1: My Reported Items -->
+        <div class="tab-pane fade show active" id="tab-reports" role="tabpanel" aria-labelledby="tab-reports-btn">
+          <div class="card border border-slate-200 rounded-3 shadow-xs">
+            <div class="card-header bg-white p-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <h5 class="fw-bold text-dark mb-0"><i class="bi bi-card-checklist text-primary me-2"></i>Items Reported By Me</h5>
+              
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <!-- Filter sub-buttons -->
+                <div class="btn-group p-1 bg-light border rounded-pill">
+                  <button class="btn btn-sm btn-primary active rounded-pill px-3 dash-item-filter-btn" data-filter="all">All</button>
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 dash-item-filter-btn" data-filter="lost">Lost</button>
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 dash-item-filter-btn" data-filter="found">Found</button>
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 dash-item-filter-btn" data-filter="resolved">Reunited</button>
+                </div>
+
+                <!-- Export Actions -->
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="export-csv-btn" title="Export as CSV spreadsheet">
+                  <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="window.print()" title="Print inventory table">
+                  <i class="bi bi-printer me-1"></i> Print
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light fs-8 text-muted">
+                    <tr>
+                      <th scope="col" style="padding-left: 1.25rem;">Photo</th>
+                      <th scope="col">Title &amp; Location</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Claims</th>
+                      <th scope="col" class="text-end" style="padding-right: 1.25rem;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="my-items-table-body" class="fs-7">
+                    <!-- Populated dynamically by dashboard.js -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Empty State -->
+              <div id="my-items-empty-state" class="empty-state-box border-0 d-none">
+                <div class="empty-state-icon"><i class="bi bi-folder-x"></i></div>
+                <h5 class="fw-bold text-dark mb-1">No items found in this view</h5>
+                <p class="text-muted fs-8 mb-3">You haven't logged any items matching this filter.</p>
+                <a class='btn btn-primary btn-sm rounded-pill px-3' href='/report-lost'>Report an Item</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Incoming Claims to Review -->
+        <div class="tab-pane fade" id="tab-incoming" role="tabpanel" aria-labelledby="tab-incoming-btn">
+          <div class="card border border-slate-200 rounded-3 shadow-xs">
+            <div class="card-header bg-white p-3 border-bottom">
+              <h5 class="fw-bold text-dark mb-1"><i class="bi bi-inbox-fill text-warning me-2"></i>Review Ownership Claims on Items You Found</h5>
+              <p class="text-muted fs-8 mb-0">Review the claimant's confidential proof against the private characteristics you recorded. If approved, set official handover instructions.</p>
+            </div>
+            <div class="card-body p-3" id="incoming-claims-container">
+              <!-- Rendered via dashboard.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: My Submitted Claims -->
+        <div class="tab-pane fade" id="tab-claims" role="tabpanel" aria-labelledby="tab-claims-btn">
+          <div class="card border border-slate-200 rounded-3 shadow-xs">
+            <div class="card-header bg-white p-3 border-bottom">
+              <h5 class="fw-bold text-dark mb-1"><i class="bi bi-shield-check text-success me-2"></i>Claims Submitted by You</h5>
+              <p class="text-muted fs-8 mb-0">Track verification status, review notes from finders, and retrieve campus pickup instructions.</p>
+            </div>
+            <div class="card-body p-3" id="my-claims-container">
+              <!-- Rendered via dashboard.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Profile & Demo Switcher -->
+        <div class="tab-pane fade" id="tab-settings" role="tabpanel" aria-labelledby="tab-settings-btn">
+          <div class="row g-4">
+            
+            <!-- Profile Settings Form -->
+            <div class="col-lg-6">
+              <div class="card border border-slate-200 rounded-3 shadow-xs h-100">
+                <div class="card-header bg-white p-3 border-bottom">
+                  <h5 class="fw-bold text-dark mb-1"><i class="bi bi-person-badge text-primary me-2"></i>Profile Credentials</h5>
+                  <p class="text-muted fs-8 mb-0">Update your collegiate identification and notification contact.</p>
+                </div>
+                <div class="card-body p-4">
+                  <form id="profile-settings-form">
+                    <div class="mb-3">
+                      <label class="form-label" for="profile-name">Full Name</label>
+                      <input type="text" class="form-control" id="profile-name" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                      <div class="col-md-6">
+                        <label class="form-label" for="profile-student-id">Student / Staff ID</label>
+                        <input type="text" class="form-control" id="profile-student-id" required>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label" for="profile-phone">Contact Phone</label>
+                        <input type="tel" class="form-control" id="profile-phone">
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label" for="profile-email">Campus Email</label>
+                      <input type="email" class="form-control bg-light" id="profile-email" readonly>
+                      <div class="form-text fs-9">Campus emails cannot be modified to preserve student verification integrity.</div>
+                    </div>
+
+                    <div class="mb-4">
+                      <label class="form-label" for="profile-dept">Academic Department / Organization</label>
+                      <input type="text" class="form-control" id="profile-dept" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary px-4 rounded-pill fw-semibold">
+                      <i class="bi bi-check-lg me-1"></i> Save Profile Changes
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Account Session & Data Box -->
+            <div class="col-lg-6">
+              <div class="card border border-slate-200 rounded-3 shadow-xs h-100">
+                <div class="card-header bg-white p-3 border-bottom">
+                  <h5 class="fw-bold text-dark mb-0"><i class="bi bi-shield-check text-primary me-2"></i>Account Session &amp; Records</h5>
+                </div>
+                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="p-3 bg-light rounded-3 border mb-3">
+                      <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="badge bg-success-subtle text-success border border-success-subtle">Active Session</span>
+                        <span class="fs-8 text-muted">Persistent Sign-In Enabled</span>
+                      </div>
+                      <p class="fs-8 text-secondary mb-0">
+                        You are signed in with your email ID. Your session remains active across page refreshes and browser restarts until you click <strong>Sign Out</strong>. All your reported items and claims are saved under your email.
+                      </p>
+                    </div>
+
+                    <div class="d-grid gap-2 mb-4">
+                      <button class="btn btn-outline-danger fw-semibold" id="dash-signout-btn">
+                        <i class="bi bi-box-arrow-right me-1"></i> Sign Out of This Account
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="p-3 bg-light rounded-3 border">
+                    <h6 class="fw-bold text-dark fs-8 mb-1">Reset Local Storage</h6>
+                    <p class="fs-9 text-muted mb-2">Clear custom changes and restore initial campus sample listings:</p>
+                    <button class="btn btn-sm btn-outline-secondary" id="dash-reset-demo-btn">
+                      <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Sample Listings
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Edit Item -->
+  <div class="modal fade" id="editItemModal" tabindex="-1" aria-labelledby="editItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-3">
+        <div class="modal-header bg-light border-bottom p-3">
+          <h5 class="modal-title fw-bold text-dark" id="editItemModalLabel"><i class="bi bi-pencil-square text-primary me-2"></i>Edit Listing Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="edit-item-form">
+          <input type="hidden" id="edit-item-id">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Item Title</label>
+              <input type="text" class="form-control" id="edit-item-title" required>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Category</label>
+                <select class="form-select" id="edit-item-category">
+                  <option value="Electronics">Electronics</option>
+                  <option value="ID Cards">ID Cards</option>
+                  <option value="Keys">Keys</option>
+                  <option value="Bottles">Bottles</option>
+                  <option value="Bags">Bags</option>
+                  <option value="Books">Books</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Accessories">Accessories</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Report Status</label>
+                <select class="form-select" id="edit-item-status">
+                  <option value="active">Active (Listing Open)</option>
+                  <option value="resolved">Resolved (Reunited with Owner)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Location</label>
+                <input type="text" class="form-control" id="edit-item-location" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Sub-Location Specifics</label>
+                <input type="text" class="form-control" id="edit-item-sublocation">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Description</label>
+              <textarea class="form-control" id="edit-item-desc" rows="3" required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer bg-light p-3">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Approve Claim & Set Pickup Instructions -->
+  <div class="modal fade" id="approveClaimModal" tabindex="-1" aria-labelledby="approveClaimModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-3">
+        <div class="modal-header bg-success text-white p-3">
+          <h5 class="modal-title fw-bold" id="approveClaimModalLabel"><i class="bi bi-check-circle-fill me-2"></i>Approve Ownership Claim</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="approve-claim-form">
+          <input type="hidden" id="approve-claim-id">
+          <div class="modal-body p-4">
+            <p class="fs-8 text-secondary mb-3">
+              You are approving the ownership claim for <strong id="approve-item-name" class="text-dark">Item</strong> submitted by <strong id="approve-claimant-name" class="text-dark">Claimant</strong>.
+            </p>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Pickup / Handover Instructions <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="approve-instructions" rows="3" placeholder="e.g. Please collect from the Main Library Circulation Desk (Floor 1). Ask for Priya and present your Student ID." required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Reviewer Verification Note</label>
+              <input type="text" class="form-control" id="approve-note" placeholder="e.g. Verified Octocat sticker and serial number match.">
+            </div>
+          </div>
+          <div class="modal-footer bg-light p-3">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-success px-4 fw-semibold">
+              <i class="bi bi-patch-check me-1"></i> Approve &amp; Release Pickup Info
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reject Claim -->
+  <div class="modal fade" id="rejectClaimModal" tabindex="-1" aria-labelledby="rejectClaimModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-3">
+        <div class="modal-header bg-danger text-white p-3">
+          <h5 class="modal-title fw-bold" id="rejectClaimModalLabel"><i class="bi bi-x-circle-fill me-2"></i>Reject Ownership Claim</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="reject-claim-form">
+          <input type="hidden" id="reject-claim-id">
+          <div class="modal-body p-4">
+            <p class="fs-8 text-secondary mb-3">
+              Specify the reason why <strong id="reject-claimant-name" class="text-dark">Claimant's</strong> proof did not match:
+            </p>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Explanation Reason</label>
+              <textarea class="form-control" id="reject-reason" rows="3" placeholder="e.g. The serial number and unique stickers provided do not match the item in custody." required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer bg-light p-3">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-danger px-4">Reject Claim</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal Footer -->
+  <footer class="footer-campus">
+    <div class="container">
+      <div class="row gy-4 mb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-badge"><i class="bi bi-compass-fill fs-5"></i></span>
+            <span class="fw-bold fs-5 text-white">Campus<span class="text-primary">Find</span></span>
+          </div>
+          <p class="fs-8 text-secondary mb-0">Official collegiate lost and found network.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Navigation</h6>
+          <ul class="list-unstyled fs-8 d-flex flex-column gap-2 mb-0">
+            <li><a href='/'>Home</a></li>
+            <li><a href='/browse'>Browse</a></li>
+            <li><a href='/dashboard'>Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Support &amp; Legal</h6>
+          <ul class="list-unstyled fs-8 d-flex flex-column gap-2 mb-0">
+            <li><a href='/safety'>Campus Safety</a></li>
+            <li><a href='/about'>About &amp; Contact</a></li>
+            <li><a href='/faq'>FAQ &amp; Help</a></li>
+            <li><a href='/privacy'>Privacy Policy</a></li>
+            <li><a href='/terms'>Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Campus Dispatch</h6>
+          <p class="fs-8 text-secondary mb-0">Emergency: 555-0911 • North Quad Building 4</p>
+        </div>
+      </div>
+      <div class="pt-3 border-top border-slate-800 text-center fs-8 text-secondary">
+        &copy; 2026 CampusFind Platform.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      CampusDashboard.init();
+
+      // Reset shortcut button in dashboard
+      document.getElementById('dash-reset-demo-btn')?.addEventListener('click', () => {
+        if (confirm('Reset platform data to original college demo dataset?')) {
+          CampusStorage.resetToDemo();
+          CampusToast.show('Data restored to initial campus demo state.', 'success', 'Demo Reset');
+          setTimeout(() => window.location.reload(), 500);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
