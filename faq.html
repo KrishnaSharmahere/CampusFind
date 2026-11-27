@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ &amp; Help Center — CampusFind</title>
+  <meta name="description" content="Frequently asked questions and guides for recovering lost belongings on campus.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="campus-announcement text-center">
+    <div class="container d-flex align-items-center justify-content-center justify-content-md-between py-1">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-primary-subtle text-primary fw-semibold px-2">Support</span>
+        <span>Have questions? Explore our campus property guides or contact our help desk.</span>
+      </div>
+      <div class="d-none d-md-flex align-items-center gap-3">
+        <a class='text-white text-decoration-underline fs-8' href='/safety'>Campus Safety Desks &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-campus sticky-top">
+    <div class="container">
+      <a class='navbar-brand d-flex align-items-center gap-2' href='/'>
+        <span class="brand-badge"><i class="bi bi-compass-fill fs-5"></i></span>
+        <div class="d-flex flex-column">
+          <span class="fw-bolder fs-5 text-dark lh-1 tracking-tight">Campus<span class="text-primary">Find</span></span>
+          <span class="text-muted fs-9 fw-semibold tracking-wider text-uppercase">Lost &amp; Found Network</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#campusNavbar" aria-controls="campusNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="campusNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item"><a class='nav-link' href='/'>Home</a></li>
+          <li class="nav-item"><a class='nav-link' href='/browse'>Browse Directory</a></li>
+          <li class="nav-item"><a class='nav-link text-danger fw-semibold' href='/report-lost'><i class="bi bi-search text-danger me-1"></i> Report Lost</a></li>
+          <li class="nav-item"><a class='nav-link text-success fw-semibold' href='/report-found'><i class="bi bi-plus-circle text-success me-1"></i> Report Found</a></li>
+          <li class="nav-item">
+            <a class='nav-link' href='/dashboard'>Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class='nav-link' href='/about'>About</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Light/Dark Mode Switcher -->
+          <button type="button" class="btn-theme-toggle" id="theme-toggle-btn" title="Toggle theme">
+            <i class="bi bi-moon-stars-fill text-primary fs-6"></i>
+          </button>
+          <div class="d-flex align-items-center gap-2" id="navbar-auth-section"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header & Search -->
+  <div class="bg-white border-bottom border-slate-200 py-5">
+    <div class="container text-center mx-auto" style="max-width: 680px;">
+      <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 fs-8 mb-2">Help &amp; Knowledge Base</span>
+      <h1 class="fw-bolder text-slate-900 mb-3">Frequently Asked Questions</h1>
+      <p class="text-muted fs-7 mb-4">Find fast answers to common questions about filing reports, claiming property, and campus verification.</p>
+      
+      <!-- Interactive FAQ Search -->
+      <div class="input-group input-group-lg shadow-sm">
+        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+        <input type="text" id="faq-search-input" class="form-control border-start-0 ps-0 fs-7" placeholder="Search questions (e.g., proof, MacBook, rejected claim, cash reward)...">
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Content -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-9">
+          
+          <div class="accordion accordion-flush d-flex flex-column gap-3" id="faqAccordion">
+
+            <!-- Q1 -->
+            <div class="accordion-item border border-slate-200 rounded-3 shadow-xs overflow-hidden faq-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button collapsed fw-bold text-dark fs-7" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                  <i class="bi bi-question-circle text-primary me-2"></i> How does ownership verification work without exposing my private information?
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary fs-7 leading-relaxed">
+                  When a finder or staff member logs an item, they record a secret identifying key (such as custom engraving, wallpaper picture, scratches, or unique serial number snippet). These details are <strong>never rendered publicly</strong>. To claim an item, you submit proof explaining what makes it uniquely yours. If your explanation matches the finder's record, your claim is approved and pickup instructions are released.
+                </div>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="accordion-item border border-slate-200 rounded-3 shadow-xs overflow-hidden faq-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed fw-bold text-dark fs-7" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  <i class="bi bi-question-circle text-primary me-2"></i> What happens if my ownership claim is rejected?
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary fs-7 leading-relaxed">
+                  If the finder or custody desk attendant determines that your proof does not match the property's physical characteristics, they will provide feedback explaining why (e.g. "Color or model does not match"). You may re-submit a claim with clearer evidence (such as original device purchase receipt, packaging box barcode, or police report).
+                </div>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="accordion-item border border-slate-200 rounded-3 shadow-xs overflow-hidden faq-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed fw-bold text-dark fs-7" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  <i class="bi bi-question-circle text-primary me-2"></i> I found an expensive item (laptop, jewelry, cash). Where should I take it?
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary fs-7 leading-relaxed">
+                  For high-value items valued at over $100, do not retain them in your residence hall. Immediately bring the item to the <strong>Main Library Circulation Desk</strong> or <strong>Campus Police HQ (North Quad)</strong>. Staff will securely deposit it in a safe and log its registry ID into CampusFind.
+                </div>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="accordion-item border border-slate-200 rounded-3 shadow-xs overflow-hidden faq-item">
+              <h2 class="accordion-header" id="headingFour">
+                <button class="accordion-button collapsed fw-bold text-dark fs-7" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                  <i class="bi bi-question-circle text-primary me-2"></i> How long is property held before being donated or disposed of?
+                </button>
+              </h2>
+              <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary fs-7 leading-relaxed">
+                  Under university policy, all found property is safeguarded for a mandatory period of <strong>90 days</strong>. If left unclaimed after 90 days, clothing and water bottles are donated to student charitable drives, while government-issued identification cards are shredded according to state privacy regulations.
+                </div>
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="accordion-item border border-slate-200 rounded-3 shadow-xs overflow-hidden faq-item">
+              <h2 class="accordion-header" id="headingFive">
+                <button class="accordion-button collapsed fw-bold text-dark fs-7" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                  <i class="bi bi-question-circle text-primary me-2"></i> Can I offer or receive a cash reward?
+                </button>
+              </h2>
+              <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary fs-7 leading-relaxed">
+                  Yes, owners can specify an optional reward when submitting a lost report. The payment of rewards is solely an agreement between the owner and student finder. Note that official university desk staff and police officers cannot accept monetary tips for performing their job duties.
+                </div>
+              </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="accordion-item border border-slate-200 rounded-3 shadow-xs overflow-hidden faq-item">
+              <h2 class="accordion-header" id="headingSix">
+                <button class="accordion-button collapsed fw-bold text-dark fs-7" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                  <i class="bi bi-question-circle text-primary me-2"></i> What should I bring when picking up my property?
+                </button>
+              </h2>
+              <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary fs-7 leading-relaxed">
+                  You must bring your physical university photo student/staff ID card (or government driver's license) along with your digital <strong>CampusFind Verification Pass</strong> (which can be printed or displayed on your phone from your dashboard).
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Empty search state -->
+          <div id="faq-empty-state" class="empty-state-box d-none mt-4">
+            <div class="empty-state-icon"><i class="bi bi-search"></i></div>
+            <h5 class="fw-bold text-dark mb-1">No Matching Questions</h5>
+            <p class="text-muted fs-8 mb-3">Try searching for broader keywords or contact the campus help desk directly.</p>
+            <button class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="document.getElementById('faq-search-input').value = ''; filterFaq('');">
+              Clear Search
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Universal Footer -->
+  <footer class="footer-campus">
+    <div class="container">
+      <div class="row gy-4 mb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-badge"><i class="bi bi-compass-fill fs-5"></i></span>
+            <span class="fw-bold fs-5 text-white">Campus<span class="text-primary">Find</span></span>
+          </div>
+          <p class="fs-8 text-secondary mb-0">Official collegiate lost and found network.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Navigation</h6>
+          <ul class="list-unstyled fs-8 d-flex flex-column gap-2 mb-0">
+            <li><a href='/'>Home</a></li>
+            <li><a href='/browse'>Browse</a></li>
+            <li><a href='/dashboard'>Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Support &amp; Legal</h6>
+          <ul class="list-unstyled fs-8 d-flex flex-column gap-2 mb-0">
+            <li><a class='text-white fw-bold' href='/faq'>FAQ &amp; Help</a></li>
+            <li><a href='/safety'>Campus Safety</a></li>
+            <li><a href='/privacy'>Privacy Policy</a></li>
+            <li><a href='/terms'>Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Campus Dispatch</h6>
+          <p class="fs-8 text-secondary mb-0">Emergency: 555-0911 • North Quad Building 4</p>
+        </div>
+      </div>
+      <div class="pt-3 border-top border-slate-800 text-center fs-8 text-secondary">
+        &copy; 2026 CampusFind Platform. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function filterFaq(query) {
+      const q = query.toLowerCase().trim();
+      const items = document.querySelectorAll('.faq-item');
+      let visible = 0;
+
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+          item.classList.remove('d-none');
+          visible++;
+        } else {
+          item.classList.add('d-none');
+        }
+      });
+
+      const empty = document.getElementById('faq-empty-state');
+      if (empty) {
+        if (visible === 0) empty.classList.remove('d-none');
+        else empty.classList.add('d-none');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('faq-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          filterFaq(e.target.value);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
