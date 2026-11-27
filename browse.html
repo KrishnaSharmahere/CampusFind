@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Campus Lost &amp; Found Items — CampusFind</title>
+  <meta name="description" content="Discover, search, and filter lost and found belongings across the university campus with real-time status and category tags.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="campus-announcement text-center">
+    <div class="container d-flex align-items-center justify-content-center justify-content-md-between py-1">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-primary-subtle text-primary fw-semibold px-2">Live Directory</span>
+        <span>Search through active items or filter by campus building location.</span>
+      </div>
+      <div class="d-none d-md-flex align-items-center gap-3">
+        <a class='text-white text-decoration-underline fs-8' href='/report-lost'><i class="bi bi-plus-circle me-1"></i>Report a Missing Belonging</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Header & Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-campus sticky-top">
+    <div class="container">
+      <a class='navbar-brand d-flex align-items-center gap-2' href='/'>
+        <span class="brand-badge">
+          <i class="bi bi-compass-fill fs-5"></i>
+        </span>
+        <div class="d-flex flex-column">
+          <span class="fw-bolder fs-5 text-dark lh-1 tracking-tight">Campus<span class="text-primary">Find</span></span>
+          <span class="text-muted fs-9 fw-semibold tracking-wider text-uppercase">Lost &amp; Found Network</span>
+        </div>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#campusNavbar" aria-controls="campusNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="campusNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item">
+            <a class='nav-link' href='/'>Home</a>
+          </li>
+          <li class="nav-item">
+            <a class='nav-link active' href='/browse'>Browse Directory</a>
+          </li>
+          <li class="nav-item">
+            <a class='nav-link text-danger fw-semibold' href='/report-lost'>
+              <i class="bi bi-search text-danger me-1"></i> Report Lost
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class='nav-link text-success fw-semibold' href='/report-found'>
+              <i class="bi bi-plus-circle text-success me-1"></i> Report Found
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class='nav-link' href='/dashboard'>Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class='nav-link' href='/about'>About</a>
+          </li>
+        </ul>
+
+        <!-- Right Controls: Theme Toggle & Dynamic Auth -->
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn-theme-toggle" id="theme-toggle-btn" title="Toggle theme" aria-label="Toggle theme">
+            <i class="bi bi-moon-stars-fill text-primary fs-6"></i>
+          </button>
+          <div class="d-flex align-items-center gap-2" id="navbar-auth-section"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header & Global Search Bar -->
+  <div class="bg-white border-bottom border-slate-200 py-4">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-lg-6">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb fs-8 mb-1">
+              <li class="breadcrumb-item"><a class='text-decoration-none text-muted' href='/'>Home</a></li>
+              <li class="breadcrumb-item active text-primary fw-semibold" aria-current="page">Browse Items</li>
+            </ol>
+          </nav>
+          <h2 class="fw-bolder text-slate-900 mb-1">Campus Item Directory</h2>
+          <p class="text-muted fs-7 mb-0">Browse and search all lost, found, and reunited property across the university.</p>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="input-group shadow-xs">
+            <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" id="browse-search-input" class="form-control border-start-0 ps-0" placeholder="Search by item name, description, brand, or building...">
+            <button class="btn btn-primary px-3" type="button" id="browse-search-btn">
+              Search
+            </button>
+          </div>
+
+          <!-- Quick search tag chips -->
+          <div class="d-flex flex-wrap align-items-center gap-1 mt-2">
+            <span class="fs-8 text-muted me-1">Quick tags:</span>
+            <button class="badge bg-light text-secondary border quick-filter-chip border-0 py-1 px-2" data-keyword="AirPods">AirPods</button>
+            <button class="badge bg-light text-secondary border quick-filter-chip border-0 py-1 px-2" data-keyword="MacBook">MacBook</button>
+            <button class="badge bg-light text-secondary border quick-filter-chip border-0 py-1 px-2" data-keyword="ID Card">ID Card</button>
+            <button class="badge bg-light text-secondary border quick-filter-chip border-0 py-1 px-2" data-keyword="Keys">Keys</button>
+            <button class="badge bg-light text-secondary border quick-filter-chip border-0 py-1 px-2" data-keyword="Hydro Flask">Hydro Flask</button>
+            <button class="badge bg-light text-secondary border quick-filter-chip border-0 py-1 px-2" data-keyword="Backpack">Backpack</button>
+          </div>
+
+          <!-- Fast Feature Filter Pills -->
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+            <span class="fs-8 text-muted me-1">Fast Filter:</span>
+            <span class="quick-pill" data-fast-filter="photos"><i class="bi bi-camera me-1"></i> With Photos</span>
+            <span class="quick-pill" data-fast-filter="today"><i class="bi bi-clock-history me-1"></i> Last 24 Hours</span>
+            <span class="quick-pill" data-fast-filter="reward"><i class="bi bi-award me-1"></i> Reward Offered</span>
+            <span class="quick-pill" data-fast-filter="resolved"><i class="bi bi-patch-check me-1"></i> Reunited Hall of Fame</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Directory Layout -->
+  <main class="py-4">
+    <div class="container">
+      <div class="row g-4">
+        
+        <!-- Filter Sidebar Column -->
+        <aside class="col-lg-3">
+          <div class="filter-card mb-4">
+            <!-- Filter Header -->
+            <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
+              <h6 class="fw-bold text-dark mb-0"><i class="bi bi-funnel-fill text-primary me-2"></i>Filter Items</h6>
+              <button class="btn btn-sm text-primary p-0 fs-8 fw-semibold" id="reset-filters-btn">
+                <i class="bi bi-arrow-counterclockwise"></i> Reset All
+              </button>
+            </div>
+
+            <!-- Status Tabs (All / Lost / Found) -->
+            <div class="mb-4">
+              <label class="filter-title d-block">Listing Type</label>
+              <div class="btn-group w-100 p-1 bg-light border rounded-3" role="group">
+                <button type="button" class="btn btn-sm type-tab-btn active bg-primary text-white rounded-2 fw-semibold" data-type="all">All</button>
+                <button type="button" class="btn btn-sm type-tab-btn text-secondary rounded-2 fw-semibold" data-type="lost">Lost</button>
+                <button type="button" class="btn btn-sm type-tab-btn text-secondary rounded-2 fw-semibold" data-type="found">Found</button>
+              </div>
+            </div>
+
+            <!-- Categories Filter -->
+            <div class="mb-4">
+              <label class="filter-title d-block">Categories</label>
+              <div class="d-flex flex-column gap-1">
+                <button class="category-filter-btn active" data-category="All">
+                  <span><i class="bi bi-grid me-2 text-primary"></i> All Categories</span>
+                </button>
+                <button class="category-filter-btn" data-category="Electronics">
+                  <span><i class="bi bi-laptop me-2 text-secondary"></i> Electronics</span>
+                </button>
+                <button class="category-filter-btn" data-category="ID Cards">
+                  <span><i class="bi bi-person-badge me-2 text-secondary"></i> ID Cards &amp; Keys</span>
+                </button>
+                <button class="category-filter-btn" data-category="Keys">
+                  <span><i class="bi bi-key me-2 text-secondary"></i> Keys &amp; Lanyards</span>
+                </button>
+                <button class="category-filter-btn" data-category="Bottles">
+                  <span><i class="bi bi-cup-straw me-2 text-secondary"></i> Bottles &amp; Mugs</span>
+                </button>
+                <button class="category-filter-btn" data-category="Bags">
+                  <span><i class="bi bi-backpack me-2 text-secondary"></i> Bags &amp; Backpacks</span>
+                </button>
+                <button class="category-filter-btn" data-category="Books">
+                  <span><i class="bi bi-book me-2 text-secondary"></i> Books &amp; Notebooks</span>
+                </button>
+                <button class="category-filter-btn" data-category="Clothing">
+                  <span><i class="bi bi-tag me-2 text-secondary"></i> Clothing &amp; Apparel</span>
+                </button>
+                <button class="category-filter-btn" data-category="Accessories">
+                  <span><i class="bi bi-watch me-2 text-secondary"></i> Accessories &amp; Glasses</span>
+                </button>
+                <button class="category-filter-btn" data-category="Other">
+                  <span><i class="bi bi-box-seam me-2 text-secondary"></i> Other Items</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Campus Location Filter -->
+            <div class="mb-4">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <label class="filter-title mb-0" for="filter-location">Campus Location</label>
+                <button type="button" class="btn btn-sm btn-link p-0 text-primary fs-8 text-decoration-none fw-semibold" id="open-campus-map-btn">
+                  <i class="bi bi-map me-1"></i> Zone Map
+                </button>
+              </div>
+              <select class="form-select fs-8" id="filter-location">
+                <option value="all">Any Campus Zone</option>
+                <option value="Main Library">Main Library</option>
+                <option value="Student Union Center">Student Union Center</option>
+                <option value="Science Quad">Science Quad</option>
+                <option value="North Dining Hall">North Dining Hall</option>
+                <option value="Campus Recreation & Gym">Campus Recreation &amp; Gym</option>
+                <option value="West Dormitory Complex">West Dormitory Complex</option>
+                <option value="Campus Shuttle Bus">Campus Shuttle Bus</option>
+                <option value="Chemistry Annex">Chemistry Annex</option>
+                <option value="Math & Engineering Annex">Math &amp; Engineering Annex</option>
+              </select>
+            </div>
+
+            <!-- Date Range Filter -->
+            <div class="mb-3">
+              <label class="filter-title d-block" for="filter-date">Time Reported</label>
+              <select class="form-select fs-8" id="filter-date">
+                <option value="all">Any time</option>
+                <option value="24h">Past 24 hours</option>
+                <option value="7d">Past 7 days</option>
+                <option value="30d">Past 30 days</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Quick Action Promo Card -->
+          <div class="p-3 bg-white border border-slate-200 rounded-3 shadow-xs text-center">
+            <div class="brand-badge mx-auto mb-2" style="width: 34px; height: 34px;">
+              <i class="bi bi-question-lg"></i>
+            </div>
+            <h6 class="fw-bold text-dark mb-1">Didn't find your item?</h6>
+            <p class="fs-8 text-muted mb-3">Submit a lost report so when someone hands it in, we can match and notify you immediately.</p>
+            <a class='btn btn-sm btn-outline-danger w-100 rounded-pill fw-semibold' href='/report-lost'>
+              <i class="bi bi-search me-1"></i> File Missing Report
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main Items Grid Column -->
+        <div class="col-lg-9">
+          <!-- Top bar with count & sorting -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between mb-4 pb-2 border-bottom gap-2">
+            <div>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 fs-8" id="results-count-badge">
+                Loading listings...
+              </span>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <label for="sort-items" class="fs-8 text-muted text-nowrap mb-0">Sort By:</label>
+              <select class="form-select form-select-sm fs-8" id="sort-items" style="width: 170px;">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="views">Most Viewed</option>
+              </select>
+
+              <div class="btn-group btn-group-sm ms-1" role="group" aria-label="View Mode">
+                <button type="button" class="btn btn-outline-secondary active view-mode-btn" data-mode="grid" title="Card Grid View">
+                  <i class="bi bi-grid-fill"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary view-mode-btn" data-mode="list" title="Compact Table View">
+                  <i class="bi bi-list-ul"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Item Cards Grid (rendered via CampusItems.initBrowse()) -->
+          <div class="row" id="browse-items-container">
+            <div class="col-12 text-center py-5">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading items...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Universal Footer -->
+  <footer class="footer-campus">
+    <div class="container">
+      <div class="row gy-4 mb-5">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-badge">
+              <i class="bi bi-compass-fill fs-5"></i>
+            </span>
+            <span class="fw-bold fs-5 text-white">Campus<span class="text-primary">Find</span></span>
+          </div>
+          <p class="fs-8 text-secondary mb-3">
+            Official collegiate property discovery tool engineered for university communities.
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6>Navigation</h6>
+          <ul class="list-unstyled fs-8 d-flex flex-column gap-2">
+            <li><a href='/'>Home</a></li>
+            <li><a href='/browse'>Browse Directory</a></li>
+            <li><a href='/report-lost'>Report Lost</a></li>
+            <li><a href='/report-found'>Report Found</a></li>
+            <li><a href='/dashboard'>Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6>Support &amp; Legal</h6>
+          <ul class="list-unstyled fs-8 d-flex flex-column gap-2">
+            <li><a href='/privacy'>Privacy Policy</a></li>
+            <li><a href='/terms'>Terms &amp; Conditions</a></li>
+            <li><a href='/safety'>Campus Safety</a></li>
+            <li><a href='/faq'>FAQ &amp; Help</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h6>Campus Dispatch</h6>
+          <div class="p-3 rounded-3 bg-slate-800 border border-slate-700 fs-8 mb-2">
+            <div class="d-flex align-items-center gap-2 mb-1 text-white">
+              <i class="bi bi-telephone-outbound text-warning"></i>
+              <strong>Campus Emergency Dispatch:</strong> 555-0911
+            </div>
+            <div class="text-secondary">Main Campus Security Office, North Quad Building 4</div>
+          </div>
+          <button class="btn btn-sm btn-outline-light w-100 rounded-pill mt-2 fs-8" id="reset-demo-data-btn">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Demo Data
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-4 border-top border-slate-800 d-flex flex-column flex-md-row align-items-center justify-content-between fs-8 text-secondary">
+        <div>&copy; 2026 CampusFind Platform.</div>
+        <div class="mt-2 mt-md-0">
+          <span class="badge bg-secondary-subtle text-secondary me-2">Client Demo Storage Mode</span>
+          <span>Terms of Use • Privacy Guidelines</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/items.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      CampusItems.initBrowse();
+    });
+  </script>
+</body>
+</html>
