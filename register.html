@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Campus Account — CampusFind</title>
+  <meta name="description" content="Create an account to report missing or found property on campus.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <!-- Minimal Brand Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-campus bg-white border-bottom border-slate-200">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-badge"><i class="bi bi-compass-fill fs-5"></i></span>
+        <div class="d-flex flex-column">
+          <span class="fw-bolder fs-5 text-dark lh-1 tracking-tight">Campus<span class="text-primary">Find</span></span>
+          <span class="text-muted fs-9 fw-semibold tracking-wider text-uppercase">Lost &amp; Found Network</span>
+        </div>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn-theme-toggle" id="theme-toggle-btn" title="Toggle theme" aria-label="Toggle theme">
+          <i class="bi bi-moon-stars-fill text-primary fs-6"></i>
+        </button>
+        <a href="login.html" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+          Already have an account? Sign In &rarr;
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Registration Card Container -->
+  <main class="container my-auto py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-9 col-lg-6">
+        
+        <div class="card border border-slate-200 rounded-3 shadow-md bg-white p-4 p-md-5">
+          <div class="text-center mb-4">
+            <span class="brand-badge mb-2" style="width: 44px; height: 44px;">
+              <i class="bi bi-person-plus-fill fs-4"></i>
+            </span>
+            <h3 class="fw-bolder text-slate-900 mb-1">Create Campus Account</h3>
+            <p class="text-muted fs-8">Join the university-wide network to recover lost belongings securely.</p>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="campus-register-form" novalidate>
+            
+            <div class="mb-3">
+              <label for="reg-name" class="form-label fs-8 fw-semibold text-dark">Full Legal Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="reg-name" placeholder="e.g. Jordan Hayes" required>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="reg-email" class="form-label fs-8 fw-semibold text-dark">Email Address <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="reg-email" placeholder="you@example.com" required>
+              </div>
+              <div class="col-md-6">
+                <label for="reg-student-id" class="form-label fs-8 fw-semibold text-dark">Student / Staff ID <span class="text-muted fs-9">(Optional)</span></label>
+                <input type="text" class="form-control" id="reg-student-id" placeholder="e.g. CS-2026-9012">
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="reg-role" class="form-label fs-8 fw-semibold text-dark">Affiliation Role</label>
+                <select class="form-select" id="reg-role">
+                  <option value="Student" selected>Student</option>
+                  <option value="Graduate Student">Graduate Student</option>
+                  <option value="Staff / Library">Staff</option>
+                  <option value="Faculty / Professor">Faculty</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="reg-dept" class="form-label fs-8 fw-semibold text-dark">Department <span class="text-muted fs-9">(Optional)</span></label>
+                <input type="text" class="form-control" id="reg-dept" placeholder="e.g. Computer Science">
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="reg-password" class="form-label fs-8 fw-semibold text-dark">Password <span class="text-danger">*</span></label>
+                <input type="password" class="form-control" id="reg-password" placeholder="Min 6 characters" required>
+              </div>
+              <div class="col-md-6">
+                <label for="reg-confirm-password" class="form-label fs-8 fw-semibold text-dark">Confirm Password <span class="text-danger">*</span></label>
+                <input type="password" class="form-control" id="reg-confirm-password" placeholder="Repeat password" required>
+              </div>
+            </div>
+
+            <div class="form-check p-3 bg-light rounded-3 border mb-4">
+              <input class="form-check-input ms-0 me-2" type="checkbox" id="reg-terms" required>
+              <label class="form-check-label fs-8 text-secondary" for="reg-terms">
+                I agree to the <strong>CampusFind Honor Code</strong> and certify that all items reported or claimed are truthful and accurate.
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-xs">
+              <i class="bi bi-check-circle me-1"></i> Complete Registration
+            </button>
+          </form>
+
+          <div class="text-center mt-4 pt-3 border-top border-slate-100">
+            <p class="fs-8 text-muted mb-0">
+              Already registered? <a href="login.html" class="fw-semibold text-primary text-decoration-none">Sign in here</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center mt-3 fs-9 text-muted">
+          <i class="bi bi-shield-check me-1"></i> Data stored locally in secure browser storage for frontend demonstration.
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const regForm = document.getElementById('campus-register-form');
+
+      const showErr = (el, msg) => {
+        if (!el) return;
+        el.classList.add('is-invalid');
+        let fb = el.parentElement.querySelector('.invalid-feedback');
+        if (!fb) {
+          fb = document.createElement('div');
+          fb.className = 'invalid-feedback d-block';
+          el.parentElement.appendChild(fb);
+        }
+        fb.textContent = msg;
+      };
+
+      const clearErrs = () => {
+        regForm.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+        regForm.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
+      };
+
+      if (regForm) {
+        regForm.querySelectorAll('input, select').forEach(el => {
+          el.addEventListener('input', () => {
+            el.classList.remove('is-invalid');
+            const fb = el.parentElement.querySelector('.invalid-feedback');
+            if (fb) fb.remove();
+          });
+        });
+
+        regForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          clearErrs();
+
+          const nameEl = document.getElementById('reg-name');
+          const emailEl = document.getElementById('reg-email');
+          const studentIdEl = document.getElementById('reg-student-id');
+          const roleEl = document.getElementById('reg-role');
+          const deptEl = document.getElementById('reg-dept');
+          const passEl = document.getElementById('reg-password');
+          const confirmEl = document.getElementById('reg-confirm-password');
+          const termsEl = document.getElementById('reg-terms');
+
+          const name = nameEl.value.trim();
+          const email = emailEl.value.trim().toLowerCase();
+          const studentId = studentIdEl.value.trim();
+          const role = roleEl.value;
+          const department = deptEl.value.trim();
+          const password = passEl.value;
+          const confirmPassword = confirmEl.value;
+          const terms = termsEl.checked;
+
+          let valid = true;
+          if (!name) { showErr(nameEl, 'Please enter your full name.'); valid = false; }
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showErr(emailEl, 'Please enter a valid email address.');
+            valid = false;
+          }
+          if (!password || password.length < 6) {
+            showErr(passEl, 'Password must be at least 6 characters long.');
+            valid = false;
+          }
+          if (password !== confirmPassword) {
+            showErr(confirmEl, 'Passwords do not match.');
+            valid = false;
+          }
+          if (!terms) {
+            showErr(termsEl, 'Please accept the Campus Honor Code to register.');
+            valid = false;
+          }
+
+          if (!valid) {
+            CampusToast.show('Please check the highlighted fields.', 'error', 'Registration Incomplete');
+            return;
+          }
+
+          try {
+            const newUser = CampusAuth.register({
+              name,
+              email,
+              studentId,
+              role,
+              department,
+              password
+            });
+
+            CampusToast.show(`Account created! Welcome to CampusFind, ${newUser.name}.`, 'success', 'Registration Successful');
+
+            setTimeout(() => {
+              window.location.href = 'dashboard.html';
+            }, 600);
+
+          } catch (err) {
+            showErr(emailEl, err.message || 'Error creating account');
+            CampusToast.show(err.message || 'Error creating account', 'error', 'Registration Failed');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
