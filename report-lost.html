@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Lost Item — CampusFind</title>
+  <meta name="description" content="File an official campus lost item report with smart category tags and confidential verification parameters.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-campus sticky-top">
+    <div class="container">
+      <a class='navbar-brand d-flex align-items-center gap-2' href='/'>
+        <span class="brand-badge">
+          <i class="bi bi-compass-fill fs-5"></i>
+        </span>
+        <div class="d-flex flex-column">
+          <span class="fw-bolder fs-5 text-dark lh-1 tracking-tight">Campus<span class="text-primary">Find</span></span>
+          <span class="text-muted fs-9 fw-semibold tracking-wider text-uppercase">Lost &amp; Found Network</span>
+        </div>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#campusNavbar" aria-controls="campusNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="campusNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item"><a class='nav-link' href='/'>Home</a></li>
+          <li class="nav-item"><a class='nav-link' href='/browse'>Browse Directory</a></li>
+          <li class="nav-item"><a class='nav-link active text-danger fw-semibold' href='/report-lost'><i class="bi bi-search text-danger me-1"></i> Report Lost</a></li>
+          <li class="nav-item"><a class='nav-link text-success fw-semibold' href='/report-found'><i class="bi bi-plus-circle text-success me-1"></i> Report Found</a></li>
+          <li class="nav-item">
+            <a class='nav-link' href='/dashboard'>Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class='nav-link' href='/about'>About</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn-theme-toggle" id="theme-toggle-btn" title="Toggle theme" aria-label="Toggle theme">
+            <i class="bi bi-moon-stars-fill text-primary fs-6"></i>
+          </button>
+          <div class="d-flex align-items-center gap-2" id="navbar-auth-section"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="bg-white border-bottom border-slate-200 py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb fs-8 mb-1">
+              <li class="breadcrumb-item"><a class='text-decoration-none text-muted' href='/'>Home</a></li>
+              <li class="breadcrumb-item"><a class='text-decoration-none text-muted' href='/browse'>Items</a></li>
+              <li class="breadcrumb-item active text-danger fw-semibold" aria-current="page">Report Lost Item</li>
+            </ol>
+          </nav>
+          <h2 class="fw-bolder text-slate-900 mb-1">Report a Missing Belonging</h2>
+          <p class="text-muted fs-7 mb-0">Fill in the details below. Our registry matches your report against newly found items across campus.</p>
+        </div>
+        <div>
+          <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 fs-7">
+            <i class="bi bi-exclamation-circle-fill me-1"></i> Active Lost Report
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Content Area -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        
+        <!-- Form Section Column -->
+        <div class="col-lg-7">
+          <div class="form-section-card">
+            <form id="report-item-form" novalidate>
+              
+              <!-- Section 1: Item Basic Details -->
+              <div class="border-bottom pb-4 mb-4">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-tag text-danger me-2"></i>1. Item Specifications</h5>
+                
+                <div class="mb-3">
+                  <label for="item-title" class="form-label">Item Title or Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="item-title" placeholder="e.g. Matte Black Beats Studio Pro Headphones" required>
+                  <div class="form-text fs-8">Be descriptive: include color, brand, or model for faster matching.</div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="item-category" class="form-label">Category <span class="text-danger">*</span></label>
+                    <select class="form-select" id="item-category" required>
+                      <option value="" disabled selected>Select category...</option>
+                      <option value="Electronics">Electronics &amp; Laptops</option>
+                      <option value="ID Cards">ID Cards &amp; Passports</option>
+                      <option value="Keys">Keys &amp; Lanyards</option>
+                      <option value="Bottles">Bottles &amp; Tumblers</option>
+                      <option value="Bags">Bags &amp; Backpacks</option>
+                      <option value="Books">Books &amp; Notebooks</option>
+                      <option value="Clothing">Clothing &amp; Jackets</option>
+                      <option value="Accessories">Accessories &amp; Watches</option>
+                      <option value="Other">Other Items</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="item-reward" class="form-label">Optional Reward</label>
+                    <input type="text" class="form-control" id="item-reward" placeholder="e.g. $25 Cash or Coffee Card">
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="item-desc" class="form-label">Public Description <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="item-desc" rows="3" placeholder="Describe the physical appearance, case color, general condition, or notable wear..." required></textarea>
+                </div>
+              </div>
+
+              <!-- Section 2: Location & Timing -->
+              <div class="border-bottom pb-4 mb-4">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-geo-alt text-danger me-2"></i>2. Location &amp; Time Lost</h5>
+                
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="item-location" class="form-label">Primary Campus Location <span class="text-danger">*</span></label>
+                    <select class="form-select" id="item-location" required>
+                      <option value="" disabled selected>Select campus building...</option>
+                      <option value="Main Library">Main Library</option>
+                      <option value="Student Union Center">Student Union Center</option>
+                      <option value="Science Quad">Science Quad</option>
+                      <option value="North Dining Hall">North Dining Hall</option>
+                      <option value="Campus Recreation & Gym">Campus Recreation &amp; Gym</option>
+                      <option value="West Dormitory Complex">West Dormitory Complex</option>
+                      <option value="Campus Shuttle Bus">Campus Shuttle Bus</option>
+                      <option value="Chemistry Annex">Chemistry Annex</option>
+                      <option value="Math & Engineering Annex">Math &amp; Engineering Annex</option>
+                      <option value="Other">Other Outdoor Location</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="item-sublocation" class="form-label">Specific Room / Area</label>
+                    <input type="text" class="form-control" id="item-sublocation" placeholder="e.g. 2nd floor silent study carrel #14">
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="item-date" class="form-label">Date Lost <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="item-date" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="item-time" class="form-label">Approximate Time</label>
+                    <input type="time" class="form-control" id="item-time">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 3: Photo Attachment & Presets -->
+              <div class="border-bottom pb-4 mb-4">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-image text-danger me-2"></i>3. Item Photo</h5>
+                <p class="fs-8 text-muted mb-2">Upload a photo if you have one, or pick from our representative preset photos.</p>
+                
+                <!-- Dropzone -->
+                <div class="upload-dropzone mb-3" id="image-dropzone">
+                  <input type="file" id="item-image-file" class="d-none" accept="image/*">
+                  
+                  <div id="dropzone-prompt">
+                    <i class="bi bi-cloud-arrow-up fs-1 text-primary"></i>
+                    <h6 class="fw-bold text-dark mt-2 mb-1">Click to upload or drag &amp; drop</h6>
+                    <p class="fs-8 text-muted mb-0">PNG, JPG, or WEBP (Max 1MB)</p>
+                  </div>
+
+                  <div id="image-preview-wrapper" class="d-none">
+                    <img id="image-preview-element" src="" alt="Item Preview" class="upload-preview-img">
+                    <div class="mt-2">
+                      <button type="button" class="btn btn-sm btn-outline-danger" id="clear-image-btn">
+                        <i class="bi bi-x-circle me-1"></i> Remove Photo
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div id="image-upload-error" class="text-danger fs-8 mb-3 d-none" role="alert"></div>
+
+                <!-- Fast preset picks for effortless demo testing -->
+                <div>
+                  <small class="text-muted d-block mb-2 fs-8 fw-semibold text-uppercase">Or click a sample photo preset for testing:</small>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="preset-sample-img p-1 border rounded-2 bg-white" data-img-url="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800&auto=format&fit=crop&q=80" title="Headphones">
+                      <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=100&auto=format&fit=crop&q=80" class="rounded-1" width="40" height="40" style="object-fit:cover;">
+                    </button>
+                    <button type="button" class="preset-sample-img p-1 border rounded-2 bg-white" data-img-url="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&auto=format&fit=crop&q=80" title="MacBook">
+                      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=100&auto=format&fit=crop&q=80" class="rounded-1" width="40" height="40" style="object-fit:cover;">
+                    </button>
+                    <button type="button" class="preset-sample-img p-1 border rounded-2 bg-white" data-img-url="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?w=800&auto=format&fit=crop&q=80" title="Student ID">
+                      <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?w=100&auto=format&fit=crop&q=80" class="rounded-1" width="40" height="40" style="object-fit:cover;">
+                    </button>
+                    <button type="button" class="preset-sample-img p-1 border rounded-2 bg-white" data-img-url="https://images.unsplash.com/photo-1582139329536-e7284fece509?w=800&auto=format&fit=crop&q=80" title="Keys">
+                      <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?w=100&auto=format&fit=crop&q=80" class="rounded-1" width="40" height="40" style="object-fit:cover;">
+                    </button>
+                    <button type="button" class="preset-sample-img p-1 border rounded-2 bg-white" data-img-url="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop&q=80" title="Backpack">
+                      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=100&auto=format&fit=crop&q=80" class="rounded-1" width="40" height="40" style="object-fit:cover;">
+                    </button>
+                    <button type="button" class="preset-sample-img p-1 border rounded-2 bg-white" data-img-url="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&auto=format&fit=crop&q=80" title="Water Bottle">
+                      <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=100&auto=format&fit=crop&q=80" class="rounded-1" width="40" height="40" style="object-fit:cover;">
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 4: Confidential Verification Notes (Privacy Safe) -->
+              <div class="border-bottom pb-4 mb-4">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <h5 class="fw-bold text-dark mb-0"><i class="bi bi-shield-lock text-danger me-2"></i>4. Confidential Verification Proof</h5>
+                  <span class="badge bg-secondary-subtle text-secondary fs-9"><i class="bi bi-eye-slash-fill me-1"></i>Never Shown Publicly</span>
+                </div>
+                <div class="p-3 bg-light rounded-3 border mb-3">
+                  <p class="fs-8 text-secondary mb-2">
+                    Enter private details only the rightful owner would know (e.g. wallpaper picture, engraved initials, serial number snippet, or pouch contents). When someone finds your item, this information will be used to verify their discovery.
+                  </p>
+                  <textarea class="form-control bg-white" id="item-private-notes" rows="2" placeholder="e.g. Has initials 'A.M.' engraved on bottom, lock screen is a golden retriever photo..."></textarea>
+                </div>
+              </div>
+
+              <!-- Section 5: Contact Preference -->
+              <div class="mb-4">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-telephone text-danger me-2"></i>5. Contact Information</h5>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="item-contact-name" class="form-label">Contact Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="item-contact-name" placeholder="Your full name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="item-contact-pref" class="form-label">Preferred Notification</label>
+                    <select class="form-select" id="item-contact-pref">
+                      <option value="Direct In-App Claim" selected>Direct In-App Verification</option>
+                      <option value="Campus Lost & Found Desk">Campus Security / Lost Desk Drop</option>
+                      <option value="Email Alert">Email Notification</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="item-contact-email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="item-contact-email" placeholder="you@example.com">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="item-contact-phone" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="item-contact-phone" placeholder="e.g. +91 98765 43210">
+                  </div>
+                </div>
+              </div>
+
+              <div id="report-form-alert" class="d-none"></div>
+
+              <!-- Submit Button -->
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-lost btn-lg py-3 fw-bold shadow-sm">
+                  <i class="bi bi-broadcast me-2"></i> Publish Lost Item Report
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Sticky Live Preview Column -->
+        <div class="col-lg-5">
+          <div class="position-sticky" style="top: 90px;">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="badge bg-light text-secondary border px-2 py-1 fs-8">
+                <i class="bi bi-eye me-1"></i> Live Card Preview
+              </span>
+              <small class="text-muted fs-8">How it will look in the public directory</small>
+            </div>
+
+            <!-- Preview Card -->
+            <div class="item-card shadow-md">
+              <div class="item-card-image-wrap">
+                <img id="preview-card-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80" alt="Item Preview" class="item-card-image">
+                <div class="item-card-badges-top">
+                  <span class="badge badge-lost"><i class="bi bi-search me-1"></i> Lost Item</span>
+                  <span id="preview-card-category" class="badge badge-category"><i class="bi bi-box-seam me-1"></i> Category</span>
+                </div>
+              </div>
+              <div class="item-card-body">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <small id="preview-card-location" class="text-muted fs-8"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Campus Location</small>
+                  <small class="text-muted fs-8"><i class="bi bi-clock me-1"></i>Just now</small>
+                </div>
+                <h5 id="preview-card-title" class="item-card-title mb-1">Item Title Will Appear Here</h5>
+                <p id="preview-card-desc" class="item-card-desc mb-3">Provide a physical description to help fellow students identify your item...</p>
+                
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                  <div id="preview-card-reward"></div>
+                  <span class="btn btn-sm btn-outline-danger px-3 rounded-pill disabled">
+                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security & Advice Notice -->
+            <div class="p-3 bg-white border border-slate-200 rounded-3 mt-3 shadow-xs">
+              <h6 class="fw-bold text-dark fs-8 mb-1"><i class="bi bi-lightbulb-fill text-warning me-1"></i>Reporter Tip</h6>
+              <p class="fs-9 text-muted mb-0">
+                Never list personal passwords, banking details, or exact street home addresses in public descriptions. Keep identifying secrets in Section 4.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Universal Footer -->
+  <footer class="footer-campus">
+    <div class="container">
+      <div class="row gy-4 mb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-badge"><i class="bi bi-compass-fill fs-5"></i></span>
+            <span class="fw-bold fs-5 text-white">Campus<span class="text-primary">Find</span></span>
+          </div>
+          <p class="fs-8 text-secondary mb-0">Official student lost &amp; found network.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Navigation</h6>
+          <ul class="list-unstyled fs-8 d-flex flex-column gap-2 mb-0">
+            <li><a href='/'>Home</a></li>
+            <li><a href='/browse'>Browse</a></li>
+            <li><a href='/dashboard'>Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Support &amp; Legal</h6>
+          <ul class="list-unstyled fs-8 d-flex flex-column gap-2 mb-0">
+            <li><a href='/safety'>Campus Safety</a></li>
+            <li><a href='/faq'>FAQ &amp; Help</a></li>
+            <li><a href='/privacy'>Privacy Policy</a></li>
+            <li><a href='/terms'>Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Campus Dispatch</h6>
+          <p class="fs-8 text-secondary mb-0">Emergency: 555-0911 • North Quad Building 4</p>
+        </div>
+      </div>
+      <div class="pt-3 border-top border-slate-800 text-center fs-8 text-secondary">
+        &copy; 2026 CampusFind Platform.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reports.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      CampusReports.init('lost');
+    });
+  </script>
+</body>
+</html>
